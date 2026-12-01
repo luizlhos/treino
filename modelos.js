@@ -4,6 +4,8 @@
 (function (w) {
   'use strict';
   const S = (name, groups, duration, ex) => ({ name, groups, duration, ex });
+  // Acrescenta cardio e observações a um treino montado com S (usado no modelo Hipertrofia 7 dias).
+  const X = (s, cardio, notes) => Object.assign(s, { cardio, notes });
   // ---------- ACADEMIA ----------
   const pushA = S('Peito, ombros e tríceps', 'Peito · Ombros · Tríceps', '55–65 min', [
     ['Supino Reto com Barra', 4, '8–12', 120], ['Supino Inclinado com Halteres', 3, '10–12', 90], ['Desenvolvimento com Halteres', 3, '10–12', 90],
@@ -152,7 +154,50 @@
         ['Rosca Martelo', 2, '12–15', 60], ['Mergulho no Banco', 2, '8–12', 60]]),
       S('Inferiores 2', 'Quadríceps · Posterior · Core', '35–45 min', [
         ['Agachamento Goblet', 3, '12–15', 60], ['Stiff com Halteres', 3, '12–15', 60], ['Step-up no Banco', 3, '10–12', 60],
-        ['Superman (extensão lombar no solo)', 3, '12–15', 45], ['Dead Bug', 3, '10–12', 45]])] }
+        ['Superman (extensão lombar no solo)', 3, '12–15', 45], ['Dead Bug', 3, '10–12', 45]])] },
+    // ---------- HIPERTROFIA 7 DIAS (Push/Pull/Legs 2x + descanso ativo) ----------
+    { id: 'd7-ppl2', name: 'Hipertrofia 7 dias · Push/Pull/Legs 2x + descanso ativo', days: 7, place: 'academia', level: 'normal', sessions: [
+      X(S('Push A', 'Peito · Ombros · Tríceps · Core', '80–90 min', [
+        ['Supino Reto com Barra', 4, '6–8', 150], ['Supino Inclinado com Halteres', 3, '8–10', 120], ['Desenvolvimento com Halteres', 3, '8–10', 120],
+        ['Elevação Lateral na Polia', 4, '12–15', 60], ['Crossover Polia Alta', 3, '12–15', 75], ['Tríceps Testa com Barra EZ', 3, '10–12', 90],
+        ['Tríceps Pulley (corda)', 3, '12–15', 60], ['Abdominal na Polia (crunch ajoelhado)', 3, '12–15', 60]]),
+        'Esteira — caminhada inclinada, 20 min em zona 2, depois do treino.',
+        'Dia mais pesado de empurrar. Em dia de 120 min: + Crucifixo na Máquina (Peck Deck) 3x12–15 e cardio de 30–35 min.'),
+      X(S('Pull A', 'Costas · Trapézio · Bíceps', '80–90 min', [
+        ['Barra Fixa com Carga', 4, '6–8', 150], ['Remada na Máquina Articulada', 3, '8–10', 120], ['Remada Unilateral com Halter (serrote)', 3, '10–12', 90],
+        ['Pulldown com Corda (braços estendidos)', 3, '12–15', 60], ['Crucifixo Inverso na Polia', 4, '15–20', 60], ['Encolhimento com Halteres', 3, '10–12', 75],
+        ['Rosca Direta com Barra EZ', 3, '8–10', 90], ['Rosca Inclinada com Halteres', 3, '10–12', 75]]),
+        'Bicicleta ergométrica, 20 min em zona 2, depois do treino.',
+        'Dia mais pesado de puxar. Em dia de 120 min: + Face Pull na Polia 3x15–20 e cardio de 30–35 min.'),
+      X(S('Legs A', 'Quadríceps · Panturrilha · Core', '85–90 min', [
+        ['Agachamento Livre com Barra', 4, '6–8', 180], ['Leg Press 45°', 3, '10–12', 150], ['Agachamento Hack (máquina)', 3, '10–12', 120],
+        ['Cadeira Extensora', 3, '12–15', 75], ['Mesa Flexora (deitado)', 3, '10–12', 90], ['Panturrilha em Pé na Máquina', 4, '12–15', 60],
+        ['Panturrilha Sentado', 3, '15–20', 60], ['Elevação de Pernas Deitado', 3, '12–15', 45]]),
+        'Bicicleta ergométrica leve, só 10 min para soltar as pernas. Evite cardio intenso hoje.',
+        'Foco em quadríceps. Em dia de 120 min: + Avanço (passada) com Halteres 3x10 por perna.'),
+      X(S('Push B', 'Peito · Ombros · Tríceps · Core', '80–90 min', [
+        ['Supino Inclinado no Smith', 4, '8–10', 120], ['Crucifixo Inclinado com Halteres', 3, '12–15', 90], ['Chest Press (máquina)', 3, '12–15', 90],
+        ['Arnold Press', 3, '10–12', 90], ['Elevação Lateral na Máquina', 4, '15–20', 60], ['Tríceps Francês Unilateral', 3, '10–12', 90],
+        ['Paralelas para Tríceps', 3, '10–12', 75], ['Prancha Frontal', 3, '40–60', 45]]),
+        'Escada (stair climber), 20 min em ritmo moderado, depois do treino.',
+        'Push de volume, com ângulos diferentes do Push A. Em dia de 120 min: + Tríceps Pulley (corda) 3x12–15 e cardio de 30–35 min.'),
+      X(S('Pull B', 'Costas · Ombro posterior · Bíceps · Core', '75–85 min', [
+        ['Remada Cavalinho na Máquina', 4, '10–12', 120], ['Puxada Pegada Neutra (triângulo)', 3, '10–12', 90], ['Remada Sentada na Polia (triângulo)', 3, '12–15', 90],
+        ['Face Pull na Polia', 4, '15–20', 60], ['Rosca Martelo', 3, '10–12', 90], ['Rosca Scott com Barra EZ', 3, '12–15', 75],
+        ['Prancha Lateral', 3, '30', 45]]),
+        'Esteira — tiros (intervalado), 15 a 20 min: 1 min forte e 1 min leve.',
+        'Pull de volume, com ângulos diferentes do Pull A. A prancha lateral é por lado. Em dia de 120 min: + Remada Unilateral com Halter (serrote) 3x10–12 e cardio de 30 min.'),
+      X(S('Legs B', 'Glúteos · Posterior · Adutores · Panturrilha', '85–90 min', [
+        ['Hip Thrust com Barra', 4, '8–12', 120], ['Levantamento Terra Romeno (Stiff)', 3, '8–10', 150], ['Agachamento Búlgaro', 3, '10–12', 90],
+        ['Cadeira Flexora (sentado)', 3, '10–12', 90], ['Abdução de Quadril na Máquina', 4, '15–20', 60], ['Adução na Máquina (cadeira adutora)', 3, '15–20', 60],
+        ['Panturrilha no Leg Press', 4, '15–20', 60]]),
+        'Escada (stair climber) leve, 10 min no aquecimento, e Esteira — caminhada inclinada, 10 min no final.',
+        'Dia com mais foco em glúteos: o Hip Thrust vem primeiro, com você descansado. O Agachamento Búlgaro é por perna. Em dia de 120 min: + Elevação Pélvica Unilateral 3x10–12 por perna.'),
+      X(S('Descanso ativo', 'Cardio · Core · Funcional leve', '60–75 min', [
+        ['Prancha Frontal', 3, '40–60', 45], ['Prancha Lateral', 3, '30', 45], ['Dead Bug', 3, '10–12', 45], ['Bird Dog (perdigueiro)', 3, '10–12', 45],
+        ['Kettlebell Swing (americano)', 3, '15', 60], ['Farmer Carry Unilateral (suitcase carry)', 3, '30', 60], ['Wall Ball', 3, '12', 60]]),
+        'Cardio em zona 2, 30 a 40 min (esteira, bicicleta ou escada), no início.',
+        'Esforço moderado (percepção de 5 a 6 em 10), sem ir à falha. Faça o circuito funcional em 3 rodadas. Em semana de deload, troque por descanso total.')] }
   ];
 
   // Objetivo: aplicado por cima do modelo ao criar o plano.
