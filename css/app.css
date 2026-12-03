@@ -3,14 +3,14 @@
 @font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Barlow";src:url(fonts/barlow-700.woff2) format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700i.woff2) format("woff2");font-weight:600 800;font-style:italic;font-display:swap}
-:root{--bg:#0e1014;--s1:#171a21;--s2:#1f232c;--s3:#2b303b;--tx:#eef0f4;--mu:#b3b9c6;--ac:#ff7a3d;--ac2:#ffb08a;--onac:#1d0d03;--metal:linear-gradient(var(--tx),var(--tx));--glow:none;--fd:"Anton","Barlow Condensed",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--fc:"Barlow Condensed","Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--ok:#3fd18b;--warn:#ffcc4d;--bad:#ff6161;
+:root{--bg:#0e1014;--s1:#171a21;--s2:#1f232c;--s3:#2b303b;--tx:#eef0f4;--mu:#9097a6;--ac:#ff7a3d;--ac2:#ffb08a;--onac:#1d0d03;--metal:linear-gradient(var(--tx),var(--tx));--glow:none;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;--fc:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--ok:#3fd18b;--warn:#ffcc4d;--bad:#ff6161;
 --acu:#5aa9ff;--int:#ff9f43;--pk:#ff6161;--dl:#3fd18b;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{background:var(--bg)}
 body{padding-top:env(safe-area-inset-top);padding-bottom:calc(70px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
 main{padding:10px 16px 28px;max-width:640px;margin:0 auto}
-h1{font-family:var(--fd);font-weight:400;font-size:32px;line-height:1.05;margin:0;letter-spacing:.01em;text-transform:uppercase;color:var(--tx)}
+h1{font-family:var(--fd);font-weight:400;font-size:32px;line-height:1.05;margin:0;letter-spacing:.01em;text-transform:uppercase;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:19px;margin:0 0 6px}
 h3{font-family:var(--fc);font-style:italic;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.16em;color:var(--ac2);margin:22px 0 8px}
 .mu{color:var(--mu)}.sm{font-size:13px}.xs{font-size:12px}.b{font-weight:700}.ok{color:var(--ok)}.ac{color:var(--ac2)}
@@ -32,7 +32,7 @@ h3{font-family:var(--fc);font-style:italic;font-weight:700;font-size:15px;text-t
 .days div b{display:block;font-size:12px;color:var(--tx)}.days div.done{background:color-mix(in srgb,var(--ok) 20%,var(--s2))}.days div.done b{color:var(--ok)}
 .days div.today{outline:2px solid var(--ac)}
 .hero{background:linear-gradient(140deg,#2a1a12,#171a21 60%);border:1px solid #3a2a20}
-.hero h2{font-family:var(--fd);font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;color:var(--tx)}
+.hero h2{font-family:var(--fd);font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
 .exl{margin:10px 0 0;padding:0;list-style:none}.exl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--s3);font-size:15px}
 .exl li span:last-child{white-space:nowrap;font-weight:600}
 .others{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -57,7 +57,6 @@ h3{font-family:var(--fc);font-style:italic;font-weight:700;font-size:15px;text-t
 .sg>span:first-child{text-align:center;color:var(--mu);font-weight:700}
 input,select,textarea{background:var(--s2);border:1px solid var(--s3);color:var(--tx);border-radius:10px;padding:10px;font-size:17px;width:100%;font-family:inherit;min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
-button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sg input{text-align:center;padding:10px 4px}
 .sg.done input{background:color-mix(in srgb,var(--ok) 14%,var(--s2));border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .chk{height:44px;border-radius:12px;border:2px solid var(--s3);background:transparent;color:var(--mu);font-size:20px;font-weight:800}
@@ -141,7 +140,7 @@ body.nologin nav#tabs{display:none}
 .cd.on{background:var(--ac);color:#fff;font-weight:700;cursor:pointer}.cd.td{box-shadow:inset 0 0 0 2px var(--ac)}.cd.on.td{box-shadow:inset 0 0 0 2px var(--tx)}.cd.fu{color:var(--mu);opacity:.45}
 .cd i{position:absolute;top:-3px;right:-3px;background:var(--tx);color:var(--bg);font-style:normal;font-size:10px;min-width:15px;height:15px;line-height:15px;border-radius:8px}
 /* ---------- tema claro ---------- */
-html[data-theme=light]{--bg:#f3f4f7;--s1:#ffffff;--s2:#eceef2;--s3:#dde1e8;--tx:#14171d;--mu:#5b6472;--ac:#cf4a12;--ac2:#b0400f;--onac:#fff;--ok:#0e7f4e;--warn:#946200;--bad:#c43030;--acu:#2563c9;--int:#b85e10;--pk:#c43030;--dl:#0e7f4e;--metal:linear-gradient(var(--tx),var(--tx));--glow:none;color-scheme:light}
+html[data-theme=light]{--bg:#f3f4f7;--s1:#ffffff;--s2:#eceef2;--s3:#dde1e8;--tx:#14171d;--mu:#68707f;--ac:#cf4a12;--ac2:#b0400f;--onac:#fff;--ok:#0e7f4e;--warn:#946200;--bad:#c43030;--acu:#2563c9;--int:#b85e10;--pk:#c43030;--dl:#0e7f4e;--metal:linear-gradient(var(--tx),var(--tx));--glow:none;color-scheme:light}
 html[data-theme=light] .hero{background:linear-gradient(140deg,#fff1e9,#ffffff 60%);border:1px solid #f6d9c8}
 html[data-theme=light] body{background:var(--bg)}
 
@@ -155,8 +154,15 @@ html[data-theme=light] .logo svg{stroke:#fff}
 html[data-theme=light] .ch [stroke="#2b303b"]{stroke:var(--s3)}html[data-theme=light] .ch [fill="#9097a6"]{fill:var(--mu)}html[data-theme=light] .ch [stroke="#9097a6"]{stroke:var(--mu)}
 html[data-theme=light] .ch [stroke="#ff7a3d"]{stroke:var(--ac)}html[data-theme=light] .ch [fill="#ff7a3d"]{fill:var(--ac)}html[data-theme=light] .ch [stroke="#0e1014"]{stroke:var(--s1)}
 
-/* ---------- polimento visual (opção 1): tipografia display restaurada ---------- */
-/* Removido o bloco "tema clássico (v3.17)", que anulava Anton/Barlow e voltava títulos e botões para a fonte do sistema. */
+/* ---------- tema clássico (v3.17): tipografia e acabamento do primeiro tema ---------- */
+h1{font-family:inherit;font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.02em;text-transform:none;background:none;color:var(--tx);-webkit-text-fill-color:currentColor}
+.hero h2{font-family:inherit;font-weight:700;font-size:24px;letter-spacing:-.01em;text-transform:none;background:none;color:var(--tx);-webkit-text-fill-color:currentColor}
+h3{font-family:inherit;font-style:normal;font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--mu)}
+.btn.pri{font-family:inherit;font-style:normal;font-weight:700;font-size:16px;letter-spacing:0;text-transform:none;box-shadow:none}
+.login>h1:first-of-type{font-size:34px}.brand2{font-family:inherit;font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--mu)}.brand2::before,.brand2::after{height:1px;background:var(--s3)}
+.logo{box-shadow:none}.stat b{font-family:inherit;font-weight:700;font-size:20px}.fs-n{font-family:inherit;font-weight:700}
+.bst{font-family:inherit;font-weight:700;clip-path:none;border-radius:999px}
+html[data-theme=light] h1,html[data-theme=light] .hero h2{filter:none}
 
 /* v4 — mídia dos exercícios */
 .thumb{border-radius:10px;object-fit:cover;flex:none;background:var(--s2);margin-right:10px}
