@@ -885,7 +885,7 @@ function onImport(inp){const file=inp.files[0];inp.value='';if(!file)return;cons
 
 /* ---------- MODELOS PRONTOS (modelos.js + edições do master no Supabase) ---------- */
 const TPL={lib:{v:3,plans:[],activeId:null},rows:{},loaded:false,snap:{},rebuild:true};
-function tplMeta(){const L=((window.MODELOS&&MODELOS.list)||[]).slice();[['d5-acad','split5',5],['d7-acad','hip7',7]].forEach(([id,k,d])=>{const t=WORKOUT_TEMPLATES[k];if(t)L.push({id,name:t.name,days:d,place:'academia',level:'normal',sessions:t.sessions})});
+function tplMeta(){const L=((window.MODELOS&&MODELOS.list)||[]).slice();[['d5-acad','split5',5],['d7-acad','hip7',7],['d6-ppl-ab','ppl6ab',6]].forEach(([id,k,d])=>{const t=WORKOUT_TEMPLATES[k];if(t)L.push({id,name:t.name,days:d,place:'academia',level:'normal',sessions:t.sessions})});
   return L.sort((a,b)=>a.place.localeCompare(b.place)||a.days-b.days||(a.level===b.level?0:a.level==='iniciante'?1:-1))}
 function tplPlans(){if(TPL.rebuild){TPL.lib.plans=tplMeta().map(m=>{const meta={id:m.id,days:m.days,place:m.place,level:m.level};const r=TPL.rows[m.id];let p;
     if(r&&r.data&&Array.isArray(r.data.sessions)){p=clone(r.data);meta.custom=true}else{p=newPlan(m.name,'hip12');try{p.sessions=sessionsFromRaw(m,p)}catch(e){console.error(e);p.sessions=[]}}
