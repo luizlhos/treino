@@ -302,3 +302,43 @@ html[data-theme=light] .av:not(.sm){color:#fff}
 /* fix fonte do título: caminho das fontes corrigido para ../fonts/ (o caminho antigo fonts/ resolvia para css/fonts/, que não existe) */
 h1{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;font-size:32px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;color:var(--tx);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
 .hero h2{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;font-size:30px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;color:var(--tx);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
+
+/* ---------- Direção B — Atlético e direto ---------- */
+/* Regras: contraste máximo, título pesado em Anton, um CTA por tela, números grandes.
+   Tokens e alvos de toque >=44px; timer dominante; série atual destacada; progresso fixo. */
+:root{--mu:#b3b9c6;--r:12px}
+html[data-theme=light]{--mu:#5b6472}
+h1{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.01em;color:var(--tx);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
+.hero h2{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;font-size:32px;line-height:1.02;text-transform:uppercase;letter-spacing:.01em;color:var(--tx);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
+h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+h3{font-family:"Barlow Condensed",sans-serif;font-style:normal;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+.btn.pri{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:700;font-size:19px;letter-spacing:.07em;text-transform:uppercase}
+.bst{font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.stat b{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;font-size:26px}
+.bignum{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;font-size:32px}
+.tname{font-size:24px;font-weight:800}
+.kg b{font-size:19px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* alvos de toque */
+.btn{min-height:48px}
+.btn.smb{min-height:44px}
+input,select,textarea{min-height:48px}
+.sg4 input{min-height:48px;font-size:18px}
+.sg4 .chk{height:48px}
+nav#tabs button{min-height:56px;padding:10px 0 8px}
+.li2,.li3,.aitem{min-height:48px}
+.card.exc{min-height:64px}
+.wkt button{min-height:56px}
+.wkt button b{font-size:18px}
+.chip{min-height:44px}
+.days div{min-height:44px}
+/* timer de descanso dominante */
+#timer{padding:14px 14px 16px}
+#timer .tt{font-size:44px;min-width:96px}
+#timer .tbar{height:6px}
+#timer .btn.smb{min-height:44px;padding:10px 12px}
+/* série atual + progresso do treino */
+.sg4.cur{outline:2px solid var(--ac);outline-offset:-2px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.sg4.cur .n{color:var(--ac)}
+.wkprog{height:6px;border-radius:3px;background:var(--s3);margin-top:10px;overflow:hidden}
+.wkprog i{display:block;height:100%;background:var(--ac);border-radius:3px}
