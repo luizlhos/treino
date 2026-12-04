@@ -342,3 +342,23 @@ nav#tabs button{min-height:56px;padding:10px 0 8px}
 .sg4.cur .n{color:var(--ac)}
 .wkprog{height:6px;border-radius:3px;background:var(--s3);margin-top:10px;overflow:hidden}
 .wkprog i{display:block;height:100%;background:var(--ac);border-radius:3px}
+
+/* ---------- Fix botões: volta ao estilo pré-Direção B (cores da Direção B mantidas) ---------- */
+/* Reverte só tamanho, forma e tipografia de botões, navegação, chips e campos de série.
+   Mantém: --mu #b3b9c6 (contraste), títulos Anton, números grandes, timer dominante,
+   série atual destacada (.sg4.cur) e barra de progresso (.wkprog). */
+:root{--r:16px}
+.btn.pri{font-family:inherit;font-style:normal;font-weight:700;font-size:16px;letter-spacing:0;text-transform:none;box-shadow:none}
+.btn{min-height:auto}
+.btn.smb{min-height:auto}
+input,select,textarea{min-height:auto}
+.sg4 input{min-height:auto;font-size:inherit}
+.sg4 .chk{height:44px}
+nav#tabs button{min-height:auto;padding:8px 0 6px}
+.li2,.li3,.aitem{min-height:auto}
+.card.exc{min-height:auto}
+.wkt button{min-height:auto}
+.wkt button b{font-size:16px}
+.chip{min-height:auto}
+.days div{min-height:auto}
+#timer .btn.smb{min-height:auto;padding:8px 9px}
