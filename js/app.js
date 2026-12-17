@@ -1,4 +1,4 @@
-const APP_VERSION='4.2.0';
+const APP_VERSION='4.2.1';
 /* ---------- tema (preferência do aparelho) ---------- */
 const THEME_KEY='treino.theme';const MQ_DARK=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function themePref(){try{return localStorage.getItem(THEME_KEY)||'light'}catch(e){return'light'}}
@@ -275,7 +275,8 @@ const WKD=new Set(); // demonstrações abertas (índice do exercício)
 function kgOfAx(ax){const o=ax.sets.find(s=>!s.done)||ax.sets[ax.sets.length-1];return o?o.kg:null}
 function simpleSets(ax,e,i,k,pl,ph){const firstOpen=ax.sets.findIndex(x=>!x.done),n=ax.sets.length;
   const kgs=new Set(ax.sets.filter(x=>x.done).map(x=>x.kg));const showKg=kgs.size>1;
-  let h=`<div class="tiles" style="grid-template-columns:repeat(${Math.min(n,4)},minmax(0,1fr))">${ax.sets.map((x,j)=>`<button class="tile ${x.done?'done':j===firstOpen?'cur':''}" data-act="setDone" data-s="1" data-i="${i}" data-j="${j}" aria-label="Série ${j+1}${x.done?' feita. Toque para desmarcar':''}"><small>Série</small><b>${x.done?'✓':j+1}</b>${x.done&&showKg&&x.kg!=null?`<i>${fkg(x.kg)} kg</i>`:''}</button>`).join('')}</div>`;
+  const tr=e.reps?esc(String(e.reps).replace(/\s*[-–]\s*/,'–'))+(k==='time'?' s':' reps'):'';
+  let h=`<div class="tiles" style="grid-template-columns:repeat(${Math.min(n,4)},minmax(0,1fr))">${ax.sets.map((x,j)=>`<button class="tile ${x.done?'done':j===firstOpen?'cur':''}" data-act="setDone" data-s="1" data-i="${i}" data-j="${j}" aria-label="Série ${j+1}${x.done?' feita. Toque para desmarcar':''}"><small>Série</small><b>${x.done?'✓':j+1}</b>${x.done?(showKg&&x.kg!=null?`<i>${fkg(x.kg)} kg</i>`:''):(tr?`<i class="tr">${tr}</i>`:'')}</button>`).join('')}</div>`;
   const kv=kgOfAx(ax),lb=k==='bw'?'Lastro':'Carga',hasRir=k==='load'||k==='bw';
   const meta=String(e.rir||ph.rir||'').replace(/RIR\s*/i,'').trim(),ask=hasRir&&exDone(ax)&&ax.rir==null;
   h+=`<div class="kgrir ${hasRir?'':'one'}"><label class="kc"><span class="lb">${lb}</span><span class="iw"><input data-wk="kg" data-i="${i}" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="${lb} em kg de ${esc(ax.name)}" value="${kv??''}" placeholder="${pl!=null?fkg(pl):(k==='bw'?'0':k==='time'?'opcional':'ex.: 40')}"><span class="u">kg</span></span>${pl!=null?`<span class="mu xs">plano ${fkg(pl)} kg</span>`:''}</label>`;
@@ -295,7 +296,7 @@ function viewWorkout(){
   A.exercises.forEach((ax,i)=>{const f=p&&exIn(p,ax.exId),e=f?f.e:Object.assign({name:ax.name,cat:ax.cat,kind:ax.kind,reps:'',rir:'',rest:'',why:''},defaultsFor(ax.kind));
     const all=exDone(ax),k=ax.kind,pl=usesLoad(e)?planFor(e,w):null,ch=chainAt(A.exercises,i),inCh=ch.len>1;
     const open=i>=fch.start&&i<=fch.end;
-    const sub=k==='cardio'?itemTarget(e,p,w).filter(Boolean).join(' · '):k==='wod'?itemTarget(e,p,w)[0]:`${ax.sets.length} séries de ${esc(String(e.reps||'').replace('-',' a ').replace('–',' a '))}${k==='time'?' s':''}${restTxt(e)?' · descanso '+esc(restTxt(e)):''}`;
+    const sub=k==='cardio'?itemTarget(e,p,w).filter(Boolean).join(' · '):k==='wod'?itemTarget(e,p,w)[0]:`${ax.sets.length} séries de <b class="rps">${esc(String(e.reps||'').replace('-',' a ').replace('–',' a '))}${k==='time'?' s':' reps'}</b>${restTxt(e)?' · descanso '+esc(restTxt(e)):''}`;
     if(!open){const doneTxt=k==='cardio'||k==='wod'?'Feito':`Feito · ${doneSets(ax).length} série${doneSets(ax).length===1?'':'s'}${topKg(ax)!=null?' · '+fkg(topKg(ax))+' kg':''}${ax.rir!=null?' · RIR '+rirTxt(ax.rir):''}`;
       h+=`<button class="card exc ${all?'exdone':''}" data-act="wkFocus" data-i="${i}">${thumbHTML(e,52)||`<span class="thumb ph" style="width:52px;height:52px">${KIND_ICON[k]||'🏋️'}</span>`}<span class="t"><b>${i+1}. ${esc(ax.name)}</b><span class="${all?'ok':'mu'} sm">${all?doneTxt:(inCh?'🔗 '+chainName(ch.len)+' · ':'')+sub}</span></span>${all?'<span class="ok b" aria-hidden="true">✓</span>':(i===fch.end+1?'<span class="mu xs">próximo</span>':'<span class="mu">›</span>')}</button>`;return}
     const lp=lastPerf(ax.exId,A.id);const k2=midiaKey(e),foto=k2&&fotoDe(k2,0);
