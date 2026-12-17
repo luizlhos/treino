@@ -276,11 +276,11 @@ function kgOfAx(ax){const o=ax.sets.find(s=>!s.done)||ax.sets[ax.sets.length-1];
 function simpleSets(ax,e,i,k,pl,ph){const firstOpen=ax.sets.findIndex(x=>!x.done),n=ax.sets.length;
   const kgs=new Set(ax.sets.filter(x=>x.done).map(x=>x.kg));const showKg=kgs.size>1;
   let h=`<div class="tiles" style="grid-template-columns:repeat(${Math.min(n,4)},minmax(0,1fr))">${ax.sets.map((x,j)=>`<button class="tile ${x.done?'done':j===firstOpen?'cur':''}" data-act="setDone" data-s="1" data-i="${i}" data-j="${j}" aria-label="Série ${j+1}${x.done?' feita. Toque para desmarcar':''}"><small>Série</small><b>${x.done?'✓':j+1}</b>${x.done&&showKg&&x.kg!=null?`<i>${fkg(x.kg)} kg</i>`:''}</button>`).join('')}</div>`;
-  const kv=kgOfAx(ax),lb=k==='bw'?'Lastro':'Carga';
-  h+=`<div class="kgrow"><span class="lb">${lb}</span><input data-wk="kg" data-i="${i}" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="${lb} em kg de ${esc(ax.name)}" value="${kv??''}" placeholder="${pl!=null?fkg(pl):(k==='bw'?'0':k==='time'?'opcional':'ex.: 40')}"><span class="u">kg</span>${pl!=null?`<span class="mu xs">plano ${fkg(pl)} kg</span>`:''}</div>`;
-  if((k==='load'||k==='bw')&&exDone(ax)){const meta=String(e.rir||ph.rir||'').replace(/RIR\s*/i,'').trim();
-    h+=`<div class="rirc ${ax.rir==null?'ask':''}" id="rir${i}"><div class="row"><b class="sp">Como foi?</b>${meta?`<span class="mu xs">meta: RIR ${esc(meta)}</span>`:''}</div><div class="mu xs">Quantas repetições ainda sobravam no fim (RIR).</div>
-      <div class="rirb">${RIR_OPTS.map(([v,l])=>`<button class="${ax.rir===v?'on':''}" data-act="setRir" data-i="${i}" data-v="${v}" aria-pressed="${ax.rir===v}"><b>${v===4?'4+':v}</b><span>${l}</span></button>`).join('')}</div>${ax.rir==null?`<button class="lnk" data-act="setRir" data-i="${i}" data-v="skip" style="color:var(--mu)">Pular</button>`:''}</div>`}
+  const kv=kgOfAx(ax),lb=k==='bw'?'Lastro':'Carga',hasRir=k==='load'||k==='bw';
+  const meta=String(e.rir||ph.rir||'').replace(/RIR\s*/i,'').trim(),ask=hasRir&&exDone(ax)&&ax.rir==null;
+  h+=`<div class="kgrir ${hasRir?'':'one'}"><label class="kc"><span class="lb">${lb}</span><span class="iw"><input data-wk="kg" data-i="${i}" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="${lb} em kg de ${esc(ax.name)}" value="${kv??''}" placeholder="${pl!=null?fkg(pl):(k==='bw'?'0':k==='time'?'opcional':'ex.: 40')}"><span class="u">kg</span></span>${pl!=null?`<span class="mu xs">plano ${fkg(pl)} kg</span>`:''}</label>`;
+  if(hasRir)h+=`<label class="kc rc ${ask?'ask':''}" id="rir${i}"><span class="lb">RIR</span><span class="iw"><b class="rv">${ax.rir==null?'—':rirTxt(ax.rir)}</b>${ax.rir!=null?`<span class="rl">${RIR_OPTS[Math.min(4,ax.rir)][1]}</span>`:''}<select data-wk="rir" data-i="${i}" aria-label="RIR do exercício ${esc(ax.name)}"><option value=""${ax.rir==null?' selected':''}>—</option>${RIR_OPTS.map(([v,l])=>`<option value="${v}"${ax.rir===v?' selected':''}>${v===4?'4+':v} · ${l}</option>`).join('')}</select></span><span class="mu xs">${ask?'informe o RIR':meta?'meta '+esc(meta):'reps sobrando'}</span></label>`;
+  h+=`</div>`;
   return h}
 function demoBig(k,i){const m=MIDIA[k],two=!!(m&&m.n>=2),a=fotoDe(k,0),b=two?fotoDe(k,1):null;
   return`<button class="demobig ${two?'anim':''}" data-act="demoT" data-i="${i}" aria-label="Fechar demonstração"><span class="fr"><img src="${a}" alt="Posição inicial">${b?`<img class="b" src="${b}" alt="Posição final">`:''}</span><span class="mu xs cap">${two?'Exemplo de execução: início e fim do movimento.':'Exemplo de execução.'} Toque na foto para fechar.</span></button>`}
@@ -334,6 +334,7 @@ function startWorkout(id){const p=myActive();const s=sessIn(p,id);if(!s)return;c
       else{const pl=planFor(e,w);const kg=pl??(lp?topKg(lp.ex):null);ax.sets=Array.from({length:setsFor(e,p,w)},()=>({kg:ax.kind==='bw'?(pl??null):kg,reps:null,rir:null,sec:null,done:false}))}
       return ax})};
   WKD.clear();save();V.tab='hoje';V.stack=[];render();scrollTo(0,0);wake()}
+function onWkRir(t){ACT.setRir({i:t.dataset.i,v:t.value===''?'clear':t.value})}
 function onWkKg(t){const A=S.active;if(!A)return;const ax=A.exercises[+t.dataset.i];if(!ax)return;const v=num(t.value);const open=ax.sets.filter(s=>!s.done);(open.length?open:ax.sets).forEach(s=>s.kg=v);save()}
 function onWorkoutInput(t,commitKg){const A=S.active;if(!A)return;const d=t.dataset,i=+d.i,ax=A.exercises[i];if(!ax)return;
   if(d.wf){const j=+d.j,s=ax.sets[j];s[d.wf]=num(t.value);
@@ -1309,14 +1310,14 @@ Object.assign(ACT,{
   wkMode:d=>{S.settings.wkMode=d.m==='avancado'?'avancado':'simples';save();render()},
   demoT:d=>{const i=+d.i;if(WKD.has(i))WKD.delete(i);else WKD.add(i);render()},
   setRir:d=>{const A=S.active;if(!A)return;const i=+d.i,ax=A.exercises[i];if(!ax)return;
-    if(d.v==='skip')ax.rirSkip=true;else{const v=+d.v;ax.rir=ax.rir===v?null:v;ax.rirSkip=false;ax.sets.forEach(s=>{if(s.done)s.rir=ax.rir})}
+    if(d.v==='skip')ax.rirSkip=true;else{const v=d.v==='clear'?null:+d.v;ax.rir=v;ax.rirSkip=false;ax.sets.forEach(s=>{if(s.done)s.rir=v})}
     if(A.focus===i&&!needsRir(ax))A.focus=null;save();render();
     if(ax.rir!=null){const p=planById(A.planId,S.lib),sg=p&&suggest(ax,p,A.week);if(sg&&sg.type!=='ok')toast(sg.msg.replace(/<[^>]+>/g,''))}
     if(!needsRir(ax)){const nx=wkFocus(A);if(nx!==i){const el=document.getElementById('ex'+nx);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})}}},
   wodTimer:d=>{audio();const ax=S.active.exercises[+d.i],p=planById(S.active.planId,S.lib),f=p&&exIn(p,ax.exId);const cap=f&&f.e.wod&&f.e.wod.cap||10;startTimer(cap*60,ax.name,ax.name,'wod')},
   addSet:d=>{const ax=S.active.exercises[+d.i];const l=ax.sets[ax.sets.length-1];ax.sets.push({kg:l?l.kg:null,reps:null,rir:null,sec:null,done:false});save();render()},
   rmSet:d=>{const ax=S.active.exercises[+d.i];if(ax.sets.length>1)ax.sets.pop();save();render()},
-  wkFocus:d=>{if(!S.active)return;S.active.focus=+d.i;save();render();const el=document.getElementById('ex'+d.i);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})},
+  wkFocus:d=>{if(!S.active)return;S.active.exercises.forEach((x,j)=>{if(j!==+d.i&&needsRir(x))x.rirSkip=true});S.active.focus=+d.i;save();render();const el=document.getElementById('ex'+d.i);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})},
   toggleWhy:d=>{const ax=S.active&&S.active.exercises[+d.i];if(!ax)return;ax.open=!ax.open;save();render()},
   applySug:d=>{const ax=S.active.exercises[+d.i];const p=planById(S.active.planId,S.lib);const sg=suggest(ax,p,S.active.week);const f=exIn(p,ax.exId);if(!sg||!sg.act||!f)return;
     const e=f.e,before=e.plan.slice();shiftFuture(e,p,sg.act.from,sg.act.delta);const rows=[];for(let k=sg.act.from;k<=weeksOf(p);k++)if(before[k-1]!==e.plan[k-1])rows.push([`S${k}`,fkg(before[k-1]),`<b>${fkg(e.plan[k-1])}</b>`]);
@@ -1354,13 +1355,13 @@ Object.assign(ACT,{
 document.addEventListener('touchend',()=>{if(S&&S.active)audio()},{passive:true});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){ev.preventDefault();f(b.dataset,b)}});
 document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;
-  if(d.wk){onWkKg(t);return}
+  if(d.wk==='kg'){onWkKg(t);return}if(d.wk)return;
   if(d.wf||d.wc||(d.ww&&d.ww!=='capped'&&t.tagName!=='SELECT'))onWorkoutInput(t,false);
   else if(d.wnote&&S.active){S.active.note=t.value;save()}
   else if(t.id==='pkQ'){PK.q=t.value;refreshPicker()}
   else if(d.mask==='date'){const v=maskDate(t.value);if(v!==t.value)t.value=v}});
 document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
-  if(d.wk)return onWkKg(t);
+  if(d.wk)return d.wk==='rir'?onWkRir(t):onWkKg(t);
   if(d.wf||d.wc||d.ww)return onWorkoutInput(t,true);
   if(t.id==='importFile')return onImport(t);
   if(t.id==='exSel'){S.settings.progEx=t.value;save();if($('#evo'))$('#evo').innerHTML=evoBody(t.value);else render();return}
