@@ -400,3 +400,8 @@ html[data-theme=light] .tile.done,html[data-theme=light] .tile.done small{color:
 .demobig .cap{display:block;margin-top:6px}
 @keyframes demoSwap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.demobig.anim .fr{aspect-ratio:3/1}.demobig.anim img{width:50%}.demobig.anim img.b{left:50%;animation:none;opacity:1}}
+/* 4.2.1 — repetições em destaque */
+.rps{color:var(--tx);font-weight:800}
+.exon .exh2 .rps{font-size:16px;color:var(--ac)}
+.tile .tr{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:0}
+.tile.cur .tr{color:var(--ac)}
