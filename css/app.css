@@ -405,3 +405,8 @@ html[data-theme=light] .tile.done,html[data-theme=light] .tile.done small{color:
 .exon .exh2 .rps{font-size:16px;color:var(--ac)}
 .tile .tr{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:0}
 .tile.cur .tr{color:var(--ac)}
+
+/* Aviso de versão nova */
+#upd{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:55;max-width:616px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--s1);color:var(--tx);border:1px solid var(--ac);box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:15px;font-weight:600}
+#upd span{flex:1;min-width:0}
+#upd .btn{flex:none;margin:0}
